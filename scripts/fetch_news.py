@@ -552,6 +552,10 @@ def call_gemini_for_comment(
     body_bytes = json.dumps(payload).encode("utf-8")
     timeout = int(ai_cfg.get("timeout_seconds", 25))
 
+    if not api_key.isascii():
+        logger.warning("GEMINI_API_KEY に半角ASCII以外の文字が含まれているため、AIコメント生成をスキップします。")
+        return None, None, True
+
     for model_name in model_candidates:
         endpoint = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -583,16 +587,16 @@ def call_gemini_for_comment(
             if status == 404:
                 logger.warning("モデル %s が利用不可(404)のためフォールバックを試行します。", model_name)
                 continue
-            if status in (401, 403):
-                logger.warning("Gemini API認証エラー(%s)のため、残りのAIコメント生成をスキップします。", status)
+            if status in (400, 401, 403):
+                logger.warning("Gemini API認証/キー形式エラー(%s)のため、残りのAIコメント生成をスキップします。", status)
                 return None, None, True
             if status == 429:
                 logger.warning("Gemini APIのレート制限/上限(429)に到達したため、残りのAIコメント生成をスキップします。")
                 return None, None, True
             logger.warning("Gemini API HTTPエラー(%s, model=%s): スキップして継続します。", status, model_name)
             return None, None, False
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
-            logger.warning("Gemini API通信エラー(model=%s): %s", model_name, e)
+        except Exception as e:
+            logger.warning("Gemini API呼出エラー(model=%s): %s", model_name, e)
             return None, None, False
 
     return None, None, False
