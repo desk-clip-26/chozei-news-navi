@@ -1,16 +1,16 @@
 {
-  "site_name": "徴税 NEWS NAVI",
-  "updated_at": "2026-12-25T06:25:21+09:00",
+  "site_name": "徴税 NEWS まとめ",
+  "updated_at": "2026-12-25T07:18:15+09:00",
   "is_sample_data": false,
-  "item_count": 138,
+  "item_count": 142,
   "source_stats": {
     "attempted": 11,
     "succeeded": 8
   },
   "ai_stats": {
-    "generated_this_run": 0,
-    "total_with_comment": 0,
-    "status": "api_key_not_set"
+    "generated_this_run": 10,
+    "total_with_comment": 10,
+    "status": "ok"
   },
   "genres": [
     {
@@ -57,6 +57,36 @@
     }
   ],
   "items": [
+    {
+      "id": "5847f2a1a697da65",
+      "title": "高校生の扶養控除、税制改正大綱でも見直しの結論出ず。所得税率20％の世帯なら控除で年10万9000円の税金が減る",
+      "source": "Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE93WUN1X29oWFpIRWs4X3lsYUhPTFFyTFJSS1BJb1JzTjVZU05WUElOYV9TS0JoR0x1ZjBWZ0duWnRXblcydjU1dm43MmJuVDhPQTZOTzJnczFpRFdoeGdXbTZ4VS1MUnhXNUZNRkk0LUVnRU45MlhTQTVwN1h6cm8?oc=5",
+      "published_at": "2026-12-25T06:27:48+09:00",
+      "summary": "",
+      "genre": "税制改正",
+      "is_priority_genre": false,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": false
+    },
+    {
+      "id": "1d8e2e9e59a18dda",
+      "title": "【社説】税制改正大綱 「財源なき減税」は無責任",
+      "source": "西日本新聞me",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1WM0NkSGJYU25EdFdOWjRxTEw4ay1CWlJhZWcyX1h3SWtuRS1jRXp0NUU2bXRYYUZlWE9PS3Q0Y3dhMTBjRklFOHJBa0JDUEVaLVJRbHln?oc=5",
+      "published_at": "2026-12-25T06:00:00+09:00",
+      "summary": "",
+      "genre": "税制改正",
+      "is_priority_genre": false,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": false
+    },
     {
       "id": "25cbbfe5e66752bb",
       "title": "令和９年度税制改正大綱 ③ 家事支援の税額控除",
@@ -517,9 +547,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "上位機関からの通知や審議内容の動向によっては、今後の法令解釈や滞納整理における適用基準に影響が及ぶ可能性があるため、関係通知の発出や今後の運用の変更点について注視し、日々の実務対応への影響を適時確認していく必要が生じると考えられます。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -532,9 +562,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "国の審議会における議論の動向把握は直接的な地方税等の直轄実務には影響しないものの、関税等の特殊な滞納事案や国との連携事項における今後の法令解釈や運用方針の変化に留意する必要が生じる可能性があります。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1243,6 +1273,21 @@
       "is_sample": false
     },
     {
+      "id": "bce01cba729f23a2",
+      "title": "2027年度（令和9年度）税制改正大綱が決定！押さえておきたい7つの改正ポイント",
+      "source": "税理士.ch",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5GbnRIVUJYTXdHcU10X1drQklPT0V4WFNpNHROYUNsNjllZHc4WUFpb1hOOWlxRFFEdTZFZm11Wm40X1AtQ20yTTBFUFhOY25pYjNXeXlJMUx0UFJnZWNB?oc=5",
+      "published_at": "2026-12-18T16:57:28+09:00",
+      "summary": "",
+      "genre": "税制改正",
+      "is_priority_genre": false,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": false
+    },
+    {
       "id": "f8f6d83491c6fc29",
       "title": "与党が税制改正大綱を決定 EVは重量に応じた課税",
       "source": "テレ東BIZ",
@@ -1342,9 +1387,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "国や税関の関税に関する審議状況や通知内容によっては、保税地域等における滞納事案の把握や、関係行政機関との情報共有のあり方に影響がおよぶ可能性があり、今後の通達改正等の動向に留意しつつ実務上の連携手順を確認しておく必要が生じそうです。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1372,9 +1417,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "関税率や関税制度の改正事項が示されたことにより、輸出入に係る国税の賦課徴収事務や関連する法令解釈において、該当する品目や手続きに関する最新ルールの正確な把握が必要となる可能性があります。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1387,9 +1432,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "審議会資料の開示は、今後の税制改正や執行方針に関する動向を把握する上で重要であり、関連する法令解釈や国税・地方税連携の運用面において、最新の動向注視や内部確認が必要となる可能性があります。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1402,9 +1447,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "ホームページ等の計画停止に伴い、国税の法令解釈や各種様式の確認時にオンライン閲覧が一時利用できなくなるため、事前に手元で必要な資料を確保しておくなどの庁内運用面の確認が生じ得るものと考えられます。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1477,9 +1522,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "税制改正に伴う財源確保の動向や税目ごとの見直しは、今後の法令解釈や納税者への説明実務に影響を与える可能性があり、国税・地方税を問わず最新の改正内容や通知の趣旨を正確に把握しておく必要があると考えられます。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1537,9 +1582,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "複数税率の適用や経過措置の判定において誤りが生じないよう、窓口での相談対応や申告・賦課・徴収事務における法令解釈の再確認が必要になりそうです。また、税額変更に伴う滞納処分や分納計画の再計算など、実務上の運用見直しが生じる可能性があります。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1552,9 +1597,9 @@
       "genre": "国の通知",
       "is_priority_genre": true,
       "importance": "重要",
-      "ai_comment": null,
-      "ai_comment_model": null,
-      "ai_comment_generated_at": null,
+      "ai_comment": "国際的な税関協力や制度改革に関する動向は、直接的な地方税や国内の滞納整理実務に与える影響は限定的と考えられますが、在外財産や国際的な取引等に関する情報連携の進展が、将来的な財産調査や法令解釈の運用にどのような波及効果をもたらすか、今後の国税当局からの通知等に留意する必要が生じる可能性があります。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
@@ -1765,6 +1810,21 @@
       "ai_comment": null,
       "ai_comment_model": null,
       "ai_comment_generated_at": null,
+      "is_sample": false
+    },
+    {
+      "id": "08a9704041bae1ab",
+      "title": "国税庁HPに不正アクセス ネット公売参加者の個人情報漏えい",
+      "source": "NHKニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1kSmNzb3J4UmdHYU1GZV90ZThGLWRIb2RDZ2Q0MUp5NHRUenV0b3pwQktEcnRPX0dpbWhYTk52U0YzQlltTDdXM2x0dmM0YmRYYlk3c19tY1VnZkx4QmRr?oc=5",
+      "published_at": "2026-12-12T17:00:00+09:00",
+      "summary": "",
+      "genre": "徴収実務",
+      "is_priority_genre": true,
+      "importance": "重要",
+      "ai_comment": "インターネット公売における個人情報の漏洩事案を踏まえ、類似の公売システムや庁内保有データにおけるアクセス権限の管理状況やセキュリティ体制について、現行の運用手順に不備がないか再確認する必要が生じるものと推測されます。",
+      "ai_comment_model": "gemini-3.5-flash-lite",
+      "ai_comment_generated_at": "2026-12-25T07:18:15+09:00",
       "is_sample": false
     },
     {
