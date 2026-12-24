@@ -1,0 +1,241 @@
+{
+  "site_name": "徴税 NEWS NAVI",
+  "updated_at": "2026-12-24T05:30:00+09:00",
+  "is_sample_data": true,
+  "item_count": 12,
+  "source_stats": {
+    "attempted": 11,
+    "succeeded": 11
+  },
+  "ai_stats": {
+    "generated_this_run": 4,
+    "total_with_comment": 4,
+    "status": "sample"
+  },
+  "genres": [
+    {
+      "id": "徴収実務",
+      "label": "徴収実務",
+      "priority": true,
+      "description": "滞納整理、差押え、捜索、公売、滞納処分、分納、猶予、延滞金など"
+    },
+    {
+      "id": "法令・判例",
+      "label": "法令・判例",
+      "priority": true,
+      "description": "地方税法、国税徴収法、最高裁・高裁判決、裁判例、差押禁止財産など"
+    },
+    {
+      "id": "国の通知",
+      "label": "国の通知",
+      "priority": true,
+      "description": "総務省、国税庁、財務省の通知・事務連絡・通達・指針など"
+    },
+    {
+      "id": "自治体事例",
+      "label": "自治体事例",
+      "priority": true,
+      "description": "徴収率・収納率向上、滞納整理機構、他自治体の徴収対策など"
+    },
+    {
+      "id": "税制改正",
+      "label": "税制改正",
+      "priority": false,
+      "description": "地方税制改正、住民税、固定資産税、軽自動車税、税制大綱など"
+    },
+    {
+      "id": "自治体DX",
+      "label": "自治体DX",
+      "priority": false,
+      "description": "eLTAX、eL-QR、キャッシュレス納付、業務標準化など"
+    },
+    {
+      "id": "関連制度",
+      "label": "関連制度",
+      "priority": false,
+      "description": "生活保護、年金、児童扶養手当、国民健康保険、破産・倒産・相続放棄など"
+    }
+  ],
+  "items": [
+    {
+      "id": "sample-001",
+      "title": "【サンプル】総務省、地方税における換価の猶予・徴収猶予の適切な運用に関する留意事項を各自治体へ通知",
+      "source": "総務省",
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/index.html",
+      "published_at": "2026-12-24T05:10:00+09:00",
+      "summary": "物価高騰や災害等の影響を受ける納税者への納付相談に関し、申請による換価の猶予の周知と職権による猶予判断の丁寧な記録化を求める事務連絡が発出されました。",
+      "genre": "国の通知",
+      "is_priority_genre": true,
+      "importance": "重要",
+      "ai_comment": "窓口での分納相談時に、申請による換価の猶予要件や担保免除の基準を丁寧に案内できているか再確認する契機になります。職権猶予の検討経過を交渉記録へ残す運用も点検しておきたい点です。",
+      "ai_comment_model": "sample",
+      "ai_comment_generated_at": "2026-12-24T05:30:00+09:00",
+      "is_sample": true
+    },
+    {
+      "id": "sample-002",
+      "title": "【サンプル】給与・年金口座の差押禁止財産該当性をめぐる高裁判決 — 振込直後の預金債権の性質判断が焦点",
+      "source": "裁判所 判例情報",
+      "url": "https://www.courts.go.jp/app/hanrei_jp/search1",
+      "published_at": "2026-12-24T04:40:00+09:00",
+      "summary": "差押禁止債権である給付金等が預金口座へ振り込まれた後の差押えの適法性が争われた控訴審において、生活維持への影響と口座内の混和状況を総合考慮する判断枠組みが示されました。",
+      "genre": "法令・判例",
+      "is_priority_genre": true,
+      "importance": "重要",
+      "ai_comment": "預金差押えの事前調査で、年金・児童扶養手当・生活保護費等の入金日と直近残高の推移を確認する重要性が改めて示されています。差押調書作成前のチェック手順を見直す参考になります。",
+      "ai_comment_model": "sample",
+      "ai_comment_generated_at": "2026-12-24T05:30:00+09:00",
+      "is_sample": true
+    },
+    {
+      "id": "sample-003",
+      "title": "【サンプル】国税庁、国税徴収法基本通達の一部改正を公表 — 財産調査および電子記録債権の差押手続を明確化",
+      "source": "国税庁",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/chosyu/01.htm",
+      "published_at": "2026-12-23T17:20:00+09:00",
+      "summary": "国税徴収法基本通達について、金融機関への照会実務や電子記録債権・暗号資産等に関する財産調査の取扱いおよび差押通知書記載事項の整理が行われました。",
+      "genre": "徴収実務",
+      "is_priority_genre": true,
+      "importance": "重要",
+      "ai_comment": "地方税の滞納処分は国税徴収法の例によるため、基本通達の改正点は実務へ直接影響します。新たな財産種別に対する調査書式や差押通知の記載例に変更がないか原文で確認が必要です。",
+      "ai_comment_model": "sample",
+      "ai_comment_generated_at": "2026-12-24T05:30:00+09:00",
+      "is_sample": true
+    },
+    {
+      "id": "sample-004",
+      "title": "【サンプル】県・市町村連携の滞納整理機構、高額・困難事案の広域処理で過去最高の徴収率を達成",
+      "source": "自治体実務報道",
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/index.html",
+      "published_at": "2026-12-23T11:35:00+09:00",
+      "summary": "複数市町村から移管を受けた高額滞納事案に対し、専門チームによる財産調査とインターネット公売を組み合わせた結果、個人住民税の滞納繰越分徴収率が前年比で大きく改善しました。",
+      "genre": "自治体事例",
+      "is_priority_genre": true,
+      "importance": "重要",
+      "ai_comment": "単独自治体では対応が長期化しやすい高額・広域事案について、移管基準の明確化と早期の移管連携が効果的であることを示す事例です。庁内での困難事案選定基準の参考になります。",
+      "ai_comment_model": "sample",
+      "ai_comment_generated_at": "2026-12-24T05:30:00+09:00",
+      "is_sample": true
+    },
+    {
+      "id": "sample-005",
+      "title": "【サンプル】不動産公売における売却決定前の買受人審査と現地調査の留意点 — 実務研究会まとめ",
+      "source": "地方税実務情報",
+      "url": "https://www.soumu.go.jp/",
+      "published_at": "2026-12-23T08:15:00+09:00",
+      "summary": "公売不動産の現況確認において、占有状況や境界未確定リスクを公売公告へ適切に明示し、売却後のトラブルを防ぐための確認項目が整理されました。",
+      "genre": "徴収実務",
+      "is_priority_genre": true,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    },
+    {
+      "id": "sample-006",
+      "title": "【サンプル】地方税統一QRコード（eL-QR）対象税目の拡充と納付書様式標準化の進捗状況",
+      "source": "地方税共同機構",
+      "url": "https://www.eltax.lta.go.jp/",
+      "published_at": "2026-12-22T16:00:00+09:00",
+      "summary": "全国の市区町村におけるeL-QR対応納付書の導入率と、スマートフォン決済・クレジットカード納付に伴う収納消込タイミングの運用課題について最新状況が公表されました。",
+      "genre": "自治体DX",
+      "is_priority_genre": false,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    },
+    {
+      "id": "sample-007",
+      "title": "【サンプル】次期地方税制改正大綱の論点整理 — 個人住民税の控除見直しと固定資産税評価替えへの影響",
+      "source": "財務・税制ニュース",
+      "url": "https://www.mof.go.jp/tax_policy/tax_reform/outline/index.html",
+      "published_at": "2026-12-22T09:45:00+09:00",
+      "summary": "地方税制改正の検討事項として、個人住民税の各種控除の見直しに伴う特別徴収・普通徴収の事務スケジュールおよび固定資産税の負担調整措置の方向性が示されました。",
+      "genre": "税制改正",
+      "is_priority_genre": false,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    },
+    {
+      "id": "sample-008",
+      "title": "【サンプル】相続放棄の増加と固定資産税の現所有者申告制度 — 滞納予防に向けた空き家課税・徴収連携",
+      "source": "自治体法務レポート",
+      "url": "https://www.soumu.go.jp/",
+      "published_at": "2026-12-21T14:10:00+09:00",
+      "summary": "全員が相続放棄した不動産における納税義務者の特定や、相続財産清算人選任申立ての費用対効果について、先進自治体の運用ルールが紹介されました。",
+      "genre": "関連制度",
+      "is_priority_genre": false,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    },
+    {
+      "id": "sample-009",
+      "title": "【サンプル】国民健康保険税の滞納世帯に対する福祉部門・生活困窮者自立支援窓口との同行支援の取組み",
+      "source": "地域行政ニュース",
+      "url": "https://www.mhlw.go.jp/",
+      "published_at": "2026-12-20T10:30:00+09:00",
+      "summary": "納付資力が著しく低下した世帯に対し、徴収部門と福祉部門が早期に情報共有を行うことで、分割納付の定着と資格証明書交付件数の抑制につなげた事例が報告されました。",
+      "genre": "関連制度",
+      "is_priority_genre": false,
+      "importance": "参考",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    },
+    {
+      "id": "sample-010",
+      "title": "【サンプル】夜間・休日納税コールセンターの委託運用における応答率向上と架電時間帯の最適化事例",
+      "source": "自治体事例速報",
+      "url": "https://www.soumu.go.jp/",
+      "published_at": "2026-12-19T15:00:00+09:00",
+      "summary": "初期滞納段階でのSMS通知と夜間架電を組み合わせた結果、督促状送付後30日以内の自主納付割合が改善した中核市の検証結果が公表されました。",
+      "genre": "自治体事例",
+      "is_priority_genre": true,
+      "importance": "一般",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    },
+    {
+      "id": "sample-011",
+      "title": "【サンプル】自治体情報システム標準化に伴う地方税システム移行時の滞納履歴データ検証ポイント",
+      "source": "行政デジタル通信",
+      "url": "https://www.digital.go.jp/",
+      "published_at": "2026-12-17T11:00:00+09:00",
+      "summary": "標準準拠システムへの移行にあたり、過去の交渉記録・延滞金計算基準日・時効中断事由の移行テストで確認すべきチェック観点がまとめられました。",
+      "genre": "自治体DX",
+      "is_priority_genre": false,
+      "importance": "一般",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    },
+    {
+      "id": "sample-012",
+      "title": "【サンプル】軽自動車税（種別割）の電子化に伴う車検時納税確認（軽JNKS）の運用定着状況",
+      "source": "税務一般ニュース",
+      "url": "https://www.eltax.lta.go.jp/",
+      "published_at": "2026-12-14T09:00:00+09:00",
+      "summary": "軽JNKSの普及に伴い窓口での納税証明書発行件数が減少する一方、納付直後の反映タイムラグに関する問い合わせ対応の案内事例が紹介されました。",
+      "genre": "税制改正",
+      "is_priority_genre": false,
+      "importance": "一般",
+      "ai_comment": null,
+      "ai_comment_model": null,
+      "ai_comment_generated_at": null,
+      "is_sample": true
+    }
+  ]
+}

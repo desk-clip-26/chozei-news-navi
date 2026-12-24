@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>徴税 NEWS NAVI — 徴税・滞納整理実務のための公開情報クリッピング</title>
+  <meta name="description" content="徴税・滞納整理実務に関わる公的機関の公表情報や公開ニュースを毎朝自動整理する、静かな専門紙調の情報クリッピングサイトです。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23F7F5F0'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%23A63A2B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='34' font-weight='700' fill='%23A63A2B'%3E%E5%BE%B4%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <div class="paper-shell">
+    <!-- 題字・ヘッダー -->
+    <header class="masthead" role="banner">
+      <div class="edition-bar">
+        <div class="edition-bar__left">
+          <time id="today-date" class="edition-date" datetime=""></time>
+          <span class="edition-divider" aria-hidden="true"></span>
+          <span id="solar-term" class="solar-term"></span>
+        </div>
+        <div class="edition-bar__right">
+          <span id="time-greeting" class="time-greeting"></span>
+          <span class="edition-divider" aria-hidden="true"></span>
+          <span id="last-updated" class="last-updated">更新情報を読み込み中…</span>
+        </div>
+      </div>
+
+      <div class="masthead-main">
+        <div class="masthead-brand">
+          <span class="masthead-seal" aria-hidden="true">徴</span>
+          <div class="masthead-titles">
+            <h1 class="site-title">徴税 NEWS NAVI</h1>
+            <p class="site-subtitle">徴税・滞納整理実務のための公開情報クリッピング</p>
+          </div>
+        </div>
+
+        <dl class="masthead-ledger" aria-label="本日の掲載状況">
+          <div class="ledger-cell">
+            <dt>掲載</dt>
+            <dd id="stat-total">--</dd>
+          </div>
+          <div class="ledger-cell ledger-cell--important">
+            <dt>重要</dt>
+            <dd id="stat-important">--</dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>未読</dt>
+            <dd id="stat-unread">--</dd>
+          </div>
+          <div class="ledger-cell ledger-cell--bookmark">
+            <dt>栞</dt>
+            <dd id="stat-bookmarked">--</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="masthead-rule" aria-hidden="true"></div>
+    </header>
+
+    <!-- サンプルデータ表示時の案内（実データ更新後は自動で非表示） -->
+    <div id="sample-banner" class="notice-banner" role="status" hidden>
+      <span class="notice-banner__tag">初回サンプル表示</span>
+      <p class="notice-banner__text">
+        現在は表示確認用のサンプルデータを掲載しています。GitHub Actions の定期実行または手動実行を行うと、最新の公開情報へ自動で切り替わります。
+      </p>
+    </div>
+
+    <!-- 読込エラー時の案内 -->
+    <div id="error-banner" class="notice-banner notice-banner--error" role="alert" hidden>
+      <span class="notice-banner__tag">読込エラー</span>
+      <p id="error-banner-text" class="notice-banner__text"></p>
+    </div>
+
+    <main id="main-content" class="main-content">
+      <!-- 一面ピックアップ（重要記事枠） -->
+      <section id="front-page" class="front-page" aria-labelledby="front-page-heading" hidden>
+        <div class="section-heading-row">
+          <div class="section-heading-left">
+            <span class="section-kicker">FRONT PAGE</span>
+            <h2 id="front-page-heading" class="section-title">本日の注目・一面</h2>
+          </div>
+          <p class="section-caption">重要度の高い公表情報・実務記事を抽出しています</p>
+        </div>
+
+        <div id="front-page-lead" class="front-page-lead"></div>
+        <div id="front-page-secondary" class="front-page-secondary"></div>
+      </section>
+
+      <!-- 操作・絞り込みバー -->
+      <section class="controls-desk" aria-label="記事の検索と絞り込み">
+        <nav id="genre-nav" class="genre-nav" aria-label="ジャンル別絞り込み">
+          <!-- app.js が生成 -->
+        </nav>
+
+        <div class="filter-toolbar">
+          <div class="search-field">
+            <svg class="search-field__icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="8.75" cy="8.75" r="5.75"></circle>
+              <line x1="13.2" y1="13.2" x2="17.25" y2="17.25" stroke-linecap="round"></line>
+            </svg>
+            <label class="sr-only" for="search-input">記事を検索</label>
+            <input
+              id="search-input"
+              class="search-field__input"
+              type="search"
+              placeholder="見出し・配信元・概要・参考コメントを検索…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+            <button id="search-clear" class="search-field__clear" type="button" aria-label="検索語句を消去" hidden>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <line x1="4" y1="4" x2="12" y2="12" stroke-linecap="round"></line>
+                <line x1="12" y1="4" x2="4" y2="12" stroke-linecap="round"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="filter-groups">
+            <div class="filter-cluster">
+              <span class="filter-cluster__label">重要度</span>
+              <div id="importance-filter" class="segmented-group" role="group" aria-label="重要度フィルタ">
+                <button type="button" class="segmented-btn is-active" data-value="all" aria-pressed="true">すべて</button>
+                <button type="button" class="segmented-btn" data-value="重要" aria-pressed="false">重要</button>
+                <button type="button" class="segmented-btn" data-value="参考" aria-pressed="false">参考</button>
+                <button type="button" class="segmented-btn" data-value="一般" aria-pressed="false">一般</button>
+              </div>
+            </div>
+
+            <div class="filter-cluster">
+              <span class="filter-cluster__label">期間</span>
+              <div id="period-filter" class="segmented-group" role="group" aria-label="期間フィルタ">
+                <button type="button" class="segmented-btn" data-value="today" aria-pressed="false">本日</button>
+                <button type="button" class="segmented-btn" data-value="3days" aria-pressed="false">直近3日</button>
+                <button type="button" class="segmented-btn" data-value="7days" aria-pressed="false">直近7日</button>
+                <button type="button" class="segmented-btn is-active" data-value="all" aria-pressed="true">すべて</button>
+              </div>
+            </div>
+
+            <div class="filter-cluster filter-cluster--toggles">
+              <button id="toggle-bookmarked" type="button" class="state-toggle" aria-pressed="false">
+                <svg class="bookmark-svg" viewBox="0 0 18 22" width="13" height="16" aria-hidden="true">
+                  <path d="M2.5 1.75H15.5V20.25L9 15.6L2.5 20.25V1.75Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+                <span>栞のみ</span>
+                <span id="toggle-bookmarked-count" class="state-toggle__count">0</span>
+              </button>
+
+              <button id="toggle-unread" type="button" class="state-toggle" aria-pressed="false">
+                <span class="unread-dot-icon" aria-hidden="true"></span>
+                <span>未読のみ</span>
+                <span id="toggle-unread-count" class="state-toggle__count">0</span>
+              </button>
+            </div>
+
+            <div class="filter-cluster filter-cluster--layout">
+              <div id="layout-toggle" class="segmented-group segmented-group--compact" role="group" aria-label="表示形式切替">
+                <button type="button" class="segmented-btn is-active" data-layout="editorial" aria-pressed="true" title="紙面（2段組）表示">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <rect x="1.5" y="2" width="5.5" height="12" rx="1"></rect>
+                    <rect x="9" y="2" width="5.5" height="12" rx="1"></rect>
+                  </svg>
+                  <span>紙面</span>
+                </button>
+                <button type="button" class="segmented-btn" data-layout="list" aria-pressed="false" title="一覧（リスト）表示">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <line x1="2" y1="4" x2="14" y2="4" stroke-linecap="round"></line>
+                    <line x1="2" y1="8" x2="14" y2="8" stroke-linecap="round"></line>
+                    <line x1="2" y1="12" x2="14" y2="12" stroke-linecap="round"></line>
+                  </svg>
+                  <span>一覧</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 全記事一覧 -->
+      <section class="article-stream" aria-labelledby="stream-heading">
+        <div class="stream-header">
+          <div class="stream-header__left">
+            <h2 id="stream-heading" class="stream-title">記事一覧</h2>
+            <span id="result-count" class="result-count" aria-live="polite"></span>
+          </div>
+          <div class="stream-header__actions">
+            <button id="reset-filters-btn" type="button" class="text-action-btn" hidden>条件をリセット</button>
+            <button id="clear-read-btn" type="button" class="text-action-btn" hidden>確認済みを解除</button>
+          </div>
+        </div>
+
+        <div id="articles-container" class="articles-container" data-layout="editorial">
+          <!-- app.js が記事要素を安全にDOM生成 -->
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-state__title">該当する記事はありません</p>
+          <p class="empty-state__desc">絞り込み条件や検索語句を変更してお試しください。</p>
+          <button id="empty-reset-btn" type="button" class="outline-btn">すべての記事を表示する</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 奥付・フッター -->
+    <footer class="colophon" role="contentinfo">
+      <div class="colophon-rule" aria-hidden="true"></div>
+      <div class="colophon-grid">
+        <div class="colophon-brand">
+          <p class="colophon-title">徴税 NEWS NAVI</p>
+          <p class="colophon-meta">毎朝自動更新・静的クリッピング紙面</p>
+          <p class="colophon-shortcuts">操作ヒント：<kbd>/</kbd> で検索欄へ移動、<kbd>Esc</kbd> で検索語句を消去</p>
+        </div>
+        <div class="colophon-notes">
+          <p>
+            <strong>掲載情報と著作権について：</strong>
+            本サイトは公的機関および報道機関が公開するRSSフィード等から、見出し・配信元名・公開日時・元記事URLおよびRSSに含まれる範囲の短い概要のみを自動収集して表示しています。各記事の著作権は配信元に帰属します。正確な全文は必ずリンク先の原文をご確認ください。
+          </p>
+          <p>
+            <strong>参考コメント・保存データについて：</strong>
+            重要記事に添えられる「実務の視点」は、見出し等に基づくAIの参考コメントです。法令解釈や実務判断の際は一次資料・原文をご確認ください。また、栞（お気に入り）および確認済み状態はお使いのブラウザ内（localStorage）にのみ保存され、外部へ送信されることはありません。
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ライブ通知用（スクリーンリーダー対応） -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

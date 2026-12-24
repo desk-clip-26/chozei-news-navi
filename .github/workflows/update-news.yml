@@ -1,0 +1,57 @@
+name: Update Tax Collection News
+
+on:
+  schedule:
+    # 毎朝 日本時間 05:30 頃 (UTC 20:30) に自動実行
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_ai:
+        description: 'AI参考コメント生成をスキップする（trueでスキップ）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-chozei-news
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 をセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 公開ニュースの収集・分類・AI参考コメント付与
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.skip_ai }}" = "true" ]; then
+            python3 scripts/fetch_news.py --skip-ai
+          else
+            python3 scripts/fetch_news.py
+          fi
+
+      - name: 更新内容をコミット・反映
+        run: |
+          if git diff --quiet data/news.json; then
+            echo "data/news.json に変更がないためコミットをスキップします。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          TODAY_JST=$(TZ=Asia/Tokyo date "+%Y-%m-%d %H:%M JST")
+          git commit -m "chore(news): update news.json (${TODAY_JST})"
+          git push
