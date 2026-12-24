@@ -1,5 +1,5 @@
 /**
- * 徴税 NEWS NAVI — フロントエンド制御スクリプト
+ * 徴税 NEWS まとめ — フロントエンド制御スクリプト
  *
  * 設計方針:
  * - 外部ライブラリ不要の純粋なVanilla JS
@@ -543,13 +543,13 @@
     if (aiCommentText) {
       const aside = document.createElement("aside");
       aside.className = "ai-comment";
-      aside.setAttribute("aria-label", "実務視点の参考コメント");
+      aside.setAttribute("aria-label", "実務への影響（AI参考コメント）");
 
       const header = document.createElement("div");
       header.className = "ai-comment__header";
       header.appendChild(createNibIcon());
       const headerText = document.createElement("span");
-      headerText.textContent = "実務の視点";
+      headerText.textContent = "実務への影響";
       header.appendChild(headerText);
 
       const body = document.createElement("p");

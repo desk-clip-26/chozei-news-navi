@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-徴税 NEWS NAVI — 公開ニュース自動収集・分類・AI参考コメント付与スクリプト
+徴税 NEWS まとめ — 公開ニュース自動収集・分類・AI参考コメント付与スクリプト
 
 特徴:
 - Python 3 標準ライブラリのみで動作（追加パッケージ不要）
@@ -502,7 +502,7 @@ def build_google_news_url(query: str) -> str:
 def sanitize_ai_comment(raw_text: str) -> str | None:
     text = strip_html_completely(raw_text)
     text = text.strip("「」『』\"' \n\r\t")
-    text = re.sub(r"^(参考コメント|コメント|実務視点|ポイント)[:：]\s*", "", text)
+    text = re.sub(r"^(参考コメント|コメント|実務視点|実務の視点|実務への影響|ポイント)[:：]\s*", "", text)
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) < 20:
         return None
@@ -527,12 +527,14 @@ def call_gemini_for_comment(
     """
     prompt = (
         "あなたは日本の地方税・国税の徴税・滞納整理実務に詳しい有識者です。\n"
-        "以下の公開ニュースのメタ情報のみをもとに、徴税実務の担当者に向けて"
-        "「どこに注目・確認すべきか」を1〜2文（80〜130字程度）で簡潔に述べてください。\n\n"
+        "以下の公開ニュースのメタ情報のみをもとに、徴税・滞納整理の現場担当者に向けて"
+        "「日々の実務にどう影響してくるか（窓口対応・分納や猶予の案内・財産調査・差押えや公売の手続・法令解釈・庁内運用などのどこに影響や見直し・確認ポイントが生じ得るか）」"
+        "を1〜2文（80〜130字程度）で具体的に述べてください。\n\n"
         "【厳守事項】\n"
-        "- 元情報に書かれていない事実の断定・創作・過度な推測をしないこと。\n"
+        "- 単なる記事内容の要約や言い換えにとどめず、必ず「現場実務への影響・確認すべき点」の観点で書くこと。\n"
+        "- 元情報に書かれていない事実の断定・創作・過度な推測はせず、「〜への影響が考えられます」「〜の確認が必要になりそうです」等の慎重な表現を用いること。\n"
         "- アプリ開発、システム改善案、ツール導入などの提案を一切書かないこと。\n"
-        "- 大げさな煽り表現、感嘆符（！）、絵文字、箇条書き、前置き（「コメント：」等）を使わないこと。\n"
+        "- 大げさな煽り表現、感嘆符（！）、絵文字、箇条書き、前置き（「コメント：」「実務への影響：」等）を使わないこと。\n"
         "- 落ち着いた実務専門家のトーン（です・ます調）で本文のみを出力すること。\n\n"
         f"ジャンル: {item['genre']}\n"
         f"配信元: {item['source']}\n"
@@ -617,7 +619,7 @@ def load_existing_items(output_path: Path) -> dict[str, dict[str, Any]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="徴税 NEWS NAVI ニュース自動収集スクリプト")
+    parser = argparse.ArgumentParser(description="徴税 NEWS まとめ ニュース自動収集スクリプト")
     parser.add_argument(
         "--config",
         type=Path,
@@ -900,7 +902,7 @@ def main() -> int:
                 break
 
     output_payload = {
-        "site_name": site_cfg.get("name", "徴税 NEWS NAVI"),
+        "site_name": site_cfg.get("name", "徴税 NEWS まとめ"),
         "updated_at": now_jst.isoformat(timespec="seconds"),
         "is_sample_data": False,
         "item_count": len(merged_items),

@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "徴税 NEWS NAVI",
+    "name": "徴税 NEWS まとめ",
     "timezone": "Asia/Tokyo",
     "retention_days": 30,
     "max_items": 150,
